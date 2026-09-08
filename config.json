@@ -1,0 +1,48 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "port": 443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "edf840ab-2736-43ba-936e-5fc5fa572f8c",
+            "flow": "",
+            "level": 0,
+            "email": "fallback@hermes"
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "certificates": [
+            {
+              "certificateFile": "/etc/ssl/certs/ssl-cert-snakeoil.pem",
+              "keyFile": "/etc/ssl/private/ssl-cert-snakeoil.key"
+            }
+          ],
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "acceptProxyProtocol": false,
+          "path": "/videos",
+          "header": {
+            "Host": "__HOST__"
+          }
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    }
+  ]
+}
